@@ -48,7 +48,7 @@ export function VideoPlayer({ videoId, videoInfo }: VideoPlayerProps) {
               </div>
               <div className="flex items-center gap-1">
                 <Clock className="h-4 w-4" />
-                <span>{formatDuration(videoInfo.lengthSeconds)}</span>
+                <span>{formatDuration(videoInfo.duration)}</span>
               </div>
             </div>
           </div>

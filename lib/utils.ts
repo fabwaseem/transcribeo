@@ -1,9 +1,6 @@
 import { TranscriptSegment } from "@/types";
-import { youtube_v3 } from "@googleapis/youtube";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { YoutubeTranscript } from "youtube-transcript";
-import { TranscriptResponse } from "youtube-transcript";
 import { decode } from "html-entities";
 
 export function cn(...inputs: ClassValue[]) {
@@ -22,71 +19,9 @@ export const parseDuration = (duration: string): number => {
   return hours * 3600 + minutes * 60 + seconds;
 };
 
-export const getTranscript = async (videoId: string) => {
-  try {
-    const transcript = await YoutubeTranscript.fetchTranscript(videoId);
-    return transcript;
-  } catch (error) {
-    console.error("Error fetching transcript:", error);
-    return null;
-  }
-};
 
-export const parseTranscript = (
-  transcripts: TranscriptResponse[],
-  custom: boolean = false
-): TranscriptSegment[] => {
-  // If custom is false, return original segments with minimal processing
-  if (!custom) {
-    return transcripts.map((item: TranscriptResponse, index: number) => ({
-      id: index + 1,
-      text: parseText(item.text),
-      start: item.offset,
-      end: item.offset + item.duration,
-      duration: item.duration,
-    }));
-  }
 
-  const MIN_SEGMENT_DURATION = 30; // Minimum segment duration in seconds
-  const processedSegments: TranscriptSegment[] = [];
-  let currentSegment: TranscriptSegment | null = null;
 
-  transcripts.forEach((item: TranscriptResponse, index: number) => {
-    const duration = item.duration;
-    const offset = item.offset;
-    const start = offset;
-    const end = offset + duration;
-    const text = parseText(item.text);
-
-    if (!currentSegment) {
-      // Start a new segment
-      currentSegment = {
-        id: index + 1,
-        text,
-        start,
-        end,
-        duration: end - start,
-      };
-    } else {
-      // Add to current segment
-      currentSegment.text += " " + text;
-      currentSegment.end = end;
-      currentSegment.duration = currentSegment.end - currentSegment.start;
-    }
-
-    // If current segment duration is >= MIN_SEGMENT_DURATION or it's the last item
-    if (
-      currentSegment &&
-      (currentSegment.duration >= MIN_SEGMENT_DURATION ||
-        index === transcripts.length - 1)
-    ) {
-      processedSegments.push(currentSegment);
-      currentSegment = null;
-    }
-  });
-
-  return processedSegments;
-};
 
 export const parseTime = (time: number): string => {
   const hours = Math.floor(time / 3600);

@@ -10,7 +10,7 @@ export interface VideoInfo {
   id: string;
   title: string;
   author: string;
-  lengthSeconds: number;
+  duration: number;
   thumbnail: string;
   description: string;
   tags: string[];
@@ -36,6 +36,6 @@ export interface TranscriptGeneration {
   info: VideoInfo;
   transcript: {
     original: TranscriptSegment[];
-    parsed: TranscriptSegment[];
+    custom?: TranscriptSegment[];
   };
 }

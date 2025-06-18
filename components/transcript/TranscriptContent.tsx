@@ -117,7 +117,7 @@ export function TranscriptContent() {
 
     const updatedTranscript = transcripts[
       selectedVideoIndex
-    ].transcript.parsed.map((segment: TranscriptSegment) =>
+    ].transcript.custom?.map((segment: TranscriptSegment) =>
       segment.id === editingSegmentId ? { ...segment, text: editText } : segment
     );
 
@@ -128,7 +128,7 @@ export function TranscriptContent() {
               ...item,
               transcript: {
                 ...item.transcript,
-                parsed: updatedTranscript,
+                  custom: updatedTranscript,
               },
             }
           : item
@@ -152,7 +152,7 @@ export function TranscriptContent() {
   // Filter transcript based on search query
   const filteredTranscript =
     selectedVideoIndex !== null
-      ? transcripts[selectedVideoIndex].transcript.parsed.filter(
+      ? transcripts[selectedVideoIndex].transcript.custom?.filter(
           (segment: TranscriptSegment) =>
             segment.text.toLowerCase().includes(searchQuery.toLowerCase()) ||
             segment.start.toString().includes(searchQuery)
@@ -170,12 +170,14 @@ export function TranscriptContent() {
   const copyToClipboard = () => {
     if (selectedVideoIndex === null) return;
 
-    const content = transcripts[selectedVideoIndex].transcript.parsed
-      .map((segment: TranscriptSegment) => `[${segment.start}] ${segment.text}`)
+    const content = transcripts[selectedVideoIndex].transcript.custom
+      ?.map(
+        (segment: TranscriptSegment) => `[${segment.start}] ${segment.text}`
+      )
       .join("\n\n");
 
     navigator.clipboard
-      .writeText(content)
+      .writeText(content || "")
       .then(() => {
         toast({
           title: "Copied to clipboard",
@@ -232,8 +234,7 @@ export function TranscriptContent() {
                         <Clock className="h-4 w-4" />
                         <span>
                           {new Date(
-                            transcripts[selectedVideoIndex].info.lengthSeconds *
-                              1000
+                            transcripts[selectedVideoIndex].info.duration * 1000
                           )
                             .toISOString()
                             .substr(11, 8)}
@@ -264,7 +265,7 @@ export function TranscriptContent() {
                     </div>
                     <div className="rounded-lg border bg-card">
                       <TranscriptList
-                        segments={filteredTranscript}
+                        segments={filteredTranscript || []}
                         searchQuery={searchQuery}
                         editingSegmentId={editingSegmentId}
                         editText={editText}
@@ -323,7 +324,7 @@ export function TranscriptContent() {
                           className="absolute inset-0 h-full w-full object-cover"
                         />
                         <div className="absolute bottom-0 right-0 rounded-tl bg-black/80 px-1 py-0.5 text-xs text-white">
-                          {new Date(item.info.lengthSeconds * 1000)
+                          {new Date(item.info.duration * 1000)
                             .toISOString()
                             .substr(11, 8)}
                         </div>

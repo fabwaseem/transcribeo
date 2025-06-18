@@ -90,36 +90,39 @@ export function DownloadOptions({
 
     switch (format) {
       case "txt":
-        content = transcript.parsed
-          .map((segment) => `${formatTime(segment.start)} - ${segment.text}`)
-          .join("\n\n");
+        content =
+          transcript.custom
+            ?.map((segment) => `${formatTime(segment.start)} - ${segment.text}`)
+            .join("\n\n") || "";
         break;
 
       case "srt":
-        content = transcript.parsed
-          .map(
-            (segment, i) =>
-              `${i + 1}\n${formatTimeSrt(segment.start)} --> ${formatTimeSrt(
-                segment.end
-              )}\n${segment.text}\n`
-          )
-          .join("\n");
+        content =
+          transcript.custom
+            ?.map(
+              (segment, i) =>
+                `${i + 1}\n${formatTimeSrt(segment.start)} --> ${formatTimeSrt(
+                  segment.end
+                )}\n${segment.text}\n`
+            )
+            .join("\n") || "";
         break;
 
       case "vtt":
         content = "WEBVTT\n\n";
-        content += transcript.parsed
-          .map(
-            (segment) =>
-              `${formatTimeVtt(segment.start)} --> ${formatTimeVtt(
-                segment.end
-              )}\n${segment.text}\n`
-          )
-          .join("\n");
+        content +=
+          transcript.custom
+            ?.map(
+              (segment) =>
+                `${formatTimeVtt(segment.start)} --> ${formatTimeVtt(
+                  segment.end
+                )}\n${segment.text}\n`
+            )
+            .join("\n") || "";
         break;
 
       case "json":
-        content = JSON.stringify(transcript, null, 2);
+        content = JSON.stringify(transcript, null, 2) || "";
         break;
     }
 
@@ -134,8 +137,8 @@ export function DownloadOptions({
       case "txt":
         content = transcripts
           .map((item) =>
-            item.transcript.parsed
-              .map(
+            item.transcript.custom
+              ?.map(
                 (segment) => `${formatTime(segment.start)} - ${segment.text}`
               )
               .join("\n\n")
@@ -146,8 +149,8 @@ export function DownloadOptions({
       case "srt":
         content = transcripts
           .map((item) =>
-            item.transcript.parsed
-              .map(
+            item.transcript.custom
+              ?.map(
                 (segment, i) =>
                   `${i + 1}\n${formatTimeSrt(
                     segment.start
@@ -162,8 +165,8 @@ export function DownloadOptions({
         content = "WEBVTT\n\n";
         content += transcripts
           .map((item) =>
-            item.transcript.parsed
-              .map(
+            item.transcript.custom
+              ?.map(
                 (segment) =>
                   `${formatTimeVtt(segment.start)} --> ${formatTimeVtt(
                     segment.end
