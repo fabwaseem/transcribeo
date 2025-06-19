@@ -1,7 +1,6 @@
-import { TranscriptSegment } from "@/types";
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
 import { decode } from "html-entities";
+import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -18,10 +17,6 @@ export const parseDuration = (duration: string): number => {
 
   return hours * 3600 + minutes * 60 + seconds;
 };
-
-
-
-
 
 export const parseTime = (time: number): string => {
   const hours = Math.floor(time / 3600);
@@ -213,7 +208,8 @@ export const isValidYoutubeUrl = (url: string): boolean => {
     ];
 
     return validPatterns.some((pattern) => pattern.test(url));
-  } catch (error) {
+  } catch (error: unknown) {
+    console.error("Error validating YouTube URL:", error);
     // If URL parsing fails, it's not a valid URL
     return false;
   }

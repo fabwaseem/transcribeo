@@ -77,10 +77,6 @@ export function DownloadOptions({
 }: DownloadOptionsProps) {
   const [selectedFormat, setSelectedFormat] = useState("txt");
 
-  const selectedOption = formatOptions.find(
-    (opt) => opt.value === selectedFormat
-  );
-
   const downloadCurrentTranscript = (format: string) => {
     if (selectedIndex === null) return;
 

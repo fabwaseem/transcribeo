@@ -36,7 +36,7 @@ export function HeroOptionsModal({
             Choose Your Option
           </DialogTitle>
           <p className="text-muted-foreground text-sm">
-            Select what you'd like to transcribe
+            Select what you&apos;d like to transcribe
           </p>
         </DialogHeader>
 

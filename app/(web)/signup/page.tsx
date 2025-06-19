@@ -1,18 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { Youtube, Github, Mail, Lock, User, ArrowRight } from "lucide-react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { signIn } from "next-auth/react";
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Card } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import {
   Form,
   FormControl,
@@ -21,6 +11,16 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { motion } from "framer-motion";
+import { ArrowRight, Github, Lock, Mail, User } from "lucide-react";
+import { signIn } from "next-auth/react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
 
 const signupSchema = z
   .object({
@@ -107,7 +107,8 @@ export default function SignupPage() {
       await signIn(provider, {
         callbackUrl: "/",
       });
-    } catch (err) {
+    } catch (err: unknown) {
+      console.error("Social signup failed:", err);
       setError("An unexpected error occurred. Please try again.");
       setIsLoading(false);
     }
@@ -310,7 +311,7 @@ export default function SignupPage() {
             <div className="mt-6 text-center text-sm text-muted-foreground">
               Already have an account?{" "}
               <Link
-                href="/login"
+                href="/signin"
                 className="text-primary hover:underline font-medium"
               >
                 Sign in

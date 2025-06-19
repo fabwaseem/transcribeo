@@ -5,7 +5,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Youtube, Loader2, AlertCircle, Copy, Clock, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { useToast } from "@/hooks/use-toast";
 import { useSession } from "next-auth/react";
 import {
   TranscriptGeneration,
@@ -17,11 +16,10 @@ import { SearchBar } from "@/components/transcript/SearchBar";
 import { TranscriptList } from "@/components/transcript/TranscriptList";
 import { YouTubeIdentifiers } from "@/lib/utils";
 import { cn } from "@/lib/utils";
+import { toast } from "sonner";
 
 export function TranscriptContent() {
   const searchParams = useSearchParams();
-  const { data: session } = useSession();
-  const { toast } = useToast();
 
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -86,17 +84,15 @@ export function TranscriptContent() {
         setTranscripts(data.data);
         setSelectedVideoIndex(0);
 
-        toast({
-          title: "Transcripts generated!",
-          description: "Your transcripts are ready to view and download.",
-        });
-      } catch (err: any) {
-        setError(err.message || "Failed to generate transcript");
-        toast({
-          variant: "destructive",
-          title: "Error",
-          description: err.message || "Failed to generate transcript",
-        });
+        toast.success("Transcripts generated!");
+      } catch (err: unknown) {
+        if (err instanceof Error) {
+          setError(err.message || "Failed to generate transcript");
+          toast.error(err.message || "Failed to generate transcript");
+        } else {
+          setError("Failed to generate transcript");
+          toast.error("Failed to generate transcript");
+        }
       } finally {
         setIsLoading(false);
       }
@@ -128,7 +124,7 @@ export function TranscriptContent() {
               ...item,
               transcript: {
                 ...item.transcript,
-                  custom: updatedTranscript,
+                custom: updatedTranscript,
               },
             }
           : item
@@ -137,10 +133,7 @@ export function TranscriptContent() {
     setEditingSegmentId(null);
     setEditText("");
 
-    toast({
-      title: "Changes saved",
-      description: "Your transcript edits have been saved.",
-    });
+    toast.success("Changes saved");
   };
 
   // Cancel editing
@@ -179,18 +172,11 @@ export function TranscriptContent() {
     navigator.clipboard
       .writeText(content || "")
       .then(() => {
-        toast({
-          title: "Copied to clipboard",
-          description: "Transcript has been copied to your clipboard",
-        });
+        toast.success("Copied to clipboard");
       })
       .catch((err) => {
         console.error("Failed to copy: ", err);
-        toast({
-          variant: "destructive",
-          title: "Copy failed",
-          description: "Failed to copy transcript to clipboard",
-        });
+        toast.error("Copy failed");
       });
   };
 

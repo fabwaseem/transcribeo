@@ -7,8 +7,7 @@ import { Metadata } from "next";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  display: "swap",
-  variable: "--font-jakarta",
+  variable: "--font-sans",
 });
 
 const domain = process.env.NEXT_PUBLIC_APP_URL || "https://transcribeo.com";

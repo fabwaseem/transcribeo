@@ -46,10 +46,10 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json(data);
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Transcript generation error:", error);
     return NextResponse.json(
-      { error: error.message || "Failed to generate transcript" },
+      { error: (error as Error).message || "Failed to generate transcript" },
       { status: 500 }
     );
   }

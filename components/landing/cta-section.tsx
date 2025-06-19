@@ -38,7 +38,7 @@ export function CtaSection() {
             <Button
               asChild
             >
-              <Link href="/transcribe">Try It Now - It's Free</Link>
+              <Link href="/transcribe">Try It Now - It&apos;s Free</Link>
             </Button>
             <Button
               variant="outline"

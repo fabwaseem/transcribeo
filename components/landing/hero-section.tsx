@@ -10,10 +10,10 @@ import { Sparkles } from "lucide-react";
 import { useRouter } from "next/navigation";
 import type React from "react";
 import { useRef, useState } from "react";
-import { toast } from "../ui/use-toast";
 import { HeroOptionsModal } from "./hero-options-modal";
 import { HeroScrollIndicator } from "./hero-scroll-indicator";
 import { HeroUrlInput } from "./hero-url-input";
+import { toast } from "sonner";
 
 export function HeroSection() {
   const [youtubeUrl, setYoutubeUrl] = useState("");
@@ -54,10 +54,7 @@ export function HeroSection() {
 
   const handleGenerate = async () => {
     if (!isValidYoutubeUrl(youtubeUrl)) {
-      toast({
-        title: "Invalid YouTube URL",
-        description: "Please enter a valid YouTube URL",
-      });
+      toast.error("Invalid YouTube URL");
       return;
     }
 
@@ -101,11 +98,9 @@ export function HeroSection() {
           });
         }
       }
-    } catch (err) {
-      toast({
-        title: "Paste failed",
-        description: "Could not read from clipboard.",
-      });
+    } catch (err: unknown) {
+      console.error("Paste failed:", err);
+      toast.error("Paste failed");
     }
   };
 
