@@ -19,6 +19,7 @@ model User {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  ApiKey    ApiKey[]
 }
 
 model Account {
@@ -58,4 +59,60 @@ model VerificationToken {
   expires    DateTime
 
   @@id([identifier, token])
+}
+
+model ApiKey {
+  id               String   @id @default(uuid())
+  key              String   @unique
+  name             String
+  isActive         Boolean  @default(true)
+  allowedOrigins   String   @default("*")
+  rateLimitWindow  Int      @default(60)
+  rateLimitCount   Int      @default(30)
+  dailyLimit       Int?
+  monthlyLimit     Int?
+  maxCalls         Int?
+  maxVideosPerCall Int?     @default(1)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  usage            Usage[]
+  user             User?    @relation(fields: [userId], references: [id])
+  userId           String?
+}
+
+model Usage {
+  id        String   @id @default(uuid())
+  apiKeyId  String
+  apiKey    ApiKey   @relation(fields: [apiKeyId], references: [id])
+  endpoint  String
+  timestamp DateTime @default(now())
+  status    String
+  details   Json?
+}
+
+model Video {
+  id          String       @id @unique
+  title       String
+  author      String
+  duration    Int
+  thumbnail   String?
+  description String?
+  channelId   String
+  channelName String
+  tags        String[]
+  likes       Int
+  category    String
+  views       Int
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  transcripts Transcript[]
+}
+
+model Transcript {
+  id        String   @id @default(uuid())
+  videoId   String   @unique
+  video     Video    @relation(fields: [videoId], references: [id])
+  segments  Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
