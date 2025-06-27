@@ -25,7 +25,7 @@ export function Header() {
     <>
       {/* Sticky Header */}
       <div className="container sticky top-3 z-50 max-lg:px-2">
-        <header className="  rounded-full border-b bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60 shadow-sm">
+        <header className="  rounded-xl border-b bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60 shadow-sm">
           <div className=" flex h-20 items-center justify-between pl-6 pr-4">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2 group">
@@ -38,11 +38,10 @@ export function Header() {
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex gap-6 items-center">
               {[
-                { href: "#features", label: "Features" },
-                { href: "#how-it-works", label: "How It Works" },
-                { href: "#demo", label: "Demo" },
-                { href: "#pricing", label: "Pricing" },
-                { href: "#faq", label: "FAQ" },
+                { href: "/#features", label: "Features" },
+                { href: "/#how-it-works", label: "How It Works" },
+                { href: "/#pricing", label: "Pricing" },
+                { href: "/#faq", label: "FAQ" },
               ].map((item) => (
                 <Link
                   key={item.href}
@@ -61,7 +60,7 @@ export function Header() {
               {session ? (
                 <UserDropdown />
               ) : (
-                <Button className="">
+                <Button size={"default"}>
                   <Link href="/signup">Get Started</Link>
                 </Button>
               )}
@@ -135,10 +134,7 @@ export function Header() {
                   Logout
                 </Button>
               ) : (
-                <Button
-                  className="w-full font-bold bg-gradient-to-r from-primary to-primary/80 text-white shadow-lg hover:from-primary/80 hover:to-primary px-6 py-3 text-lg"
-                  asChild
-                >
+                <Button asChild size={"default"}>
                   <Link href="/signup" onClick={() => setMobileMenuOpen(false)}>
                     Get Started
                   </Link>

@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { ArrowRight, Link, Settings, Download, Sparkles } from "lucide-react";
+import { ArrowRight, Link, Settings, Download, Sparkles, Check } from "lucide-react";
 
 export function HowItWorksSection() {
   const ref = useRef<HTMLDivElement>(null);
@@ -20,7 +20,7 @@ export function HowItWorksSection() {
       number: 2,
       title: "AI Processing",
       description:
-        "Our advanced AI analyzes the audio and generates accurate transcripts with timestamps and speaker detection.",
+        "Our advanced AI analyzes the audio and generates accurate transcripts with timestamps.",
       icon: Settings,
     },
     {
@@ -70,7 +70,7 @@ export function HowItWorksSection() {
         </motion.div>
 
         <div className="mt-16">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <div className="relative grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
             {steps.map((step, idx) => (
               <motion.div
                 key={step.number}
@@ -79,12 +79,7 @@ export function HowItWorksSection() {
                 transition={{ duration: 0.5, delay: idx * 0.15 }}
                 className="group relative"
               >
-                {/* Connecting line */}
-                {idx < steps.length - 1 && (
-                  <div className="hidden md:block absolute top-1/2 -right-4 w-8 h-0.5 bg-primary/20 group-hover:bg-primary/40 transition-colors" />
-                )}
-
-                <div className="bg-card/50 backdrop-blur-md border border-border rounded-2xl shadow-lg p-6 flex flex-col justify-between min-h-[220px] transition-all duration-300 hover:shadow-primary/20 hover:border-primary/50">
+                <div className="bg-card border border-border rounded-2xl shadow-lg p-6 flex flex-col justify-between min-h-[220px] transition-all duration-300">
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-3">
                       <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary">
@@ -94,12 +89,14 @@ export function HowItWorksSection() {
                         Step {step.number}
                       </span>
                     </div>
-                    {idx < steps.length - 1 && (
-                      <ArrowRight className="h-5 w-5 text-primary/60 group-hover:text-primary transition-colors" />
+                    {idx < steps.length - 1 ? (
+                      <ArrowRight className="h-5 w-5 text-muted-foreground" />
+                    ) : (
+                      <Check className="h-5 w-5 text-muted-foreground" />
                     )}
                   </div>
                   <div>
-                    <h3 className="font-bold text-lg text-foreground mb-2 group-hover:text-primary transition-colors">
+                    <h3 className="font-bold text-lg text-foreground mb-2">
                       {step.title}
                     </h3>
                     <p className="text-muted-foreground text-sm leading-relaxed">
@@ -107,6 +104,13 @@ export function HowItWorksSection() {
                     </p>
                   </div>
                 </div>
+                {/* Connecting line */}
+                {idx < steps.length - 1 && (
+                  <div
+                    className="hidden md:block absolute top-[110px] h-px bg-border"
+                    style={{ left: "100%", width: "2rem" /* gap-8 */ }}
+                  />
+                )}
               </motion.div>
             ))}
           </div>

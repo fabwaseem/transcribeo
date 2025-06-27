@@ -15,7 +15,7 @@ export default function LandingPage() {
       <StatsSection />
       <FeaturesTabsSection />
       <HowItWorksSection />
-      <DemoSection />
+      {/* <DemoSection /> */}
       <PricingSection />
       <FaqSection />
       <CtaSection />

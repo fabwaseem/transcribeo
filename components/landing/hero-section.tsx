@@ -105,7 +105,11 @@ export function HeroSection() {
   };
 
   return (
-    <section ref={heroRef} className="relative overflow-hidden pb-20  pt-20">
+    <section
+      ref={heroRef}
+      className="relative overflow-hidden pb-20  pt-20"
+      id="hero"
+    >
       <div className="container relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

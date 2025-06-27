@@ -28,13 +28,10 @@ export function HeroUrlInput({
       transition={{ delay: 0.8, duration: 0.8 }}
       className="mt-10 relative z-10"
     >
-      <div className="relative max-w-2xl mx-auto flex flex-col items-center gap-6">
-        <div
-          className="w-full flex items-center bg-white dark:bg-gray-900 rounded-full shadow-2xl border-2 border-primary/30 overflow-hidden px-2 py-2"
-          style={{ boxShadow: "0 4px 24px 0 rgba(0,0,0,0.07)" }}
-        >
-          <div className="flex items-center justify-center pl-4">
-            <Youtube className="h-6 w-6 text-primary" />
+      <div className="relative max-w-3xl mx-auto flex flex-col items-center gap-6">
+        <div className="w-full flex items-center bg-background/50 backdrop-blur-sm rounded-full shadow-2xl border overflow-hidden p-1.5">
+          <div className="flex items-center justify-center pl-5 pr-3">
+            <Youtube className="h-7 w-7 text-muted-foreground" />
           </div>
           <Input
             id="youtube-url"
@@ -42,13 +39,14 @@ export function HeroUrlInput({
             placeholder="Paste your video link here"
             value={youtubeUrl}
             onChange={onUrlChange}
-            className="h-16 border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 !text-lg flex-1 bg-transparent placeholder:text-muted-foreground"
+            className="h-16 border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 !text-xl flex-1 bg-transparent! placeholder:text-muted-foreground"
           />
-          <div className="p-1.5 pr-2">
+          <div className="p-1">
             {youtubeUrl.trim() === "" ? (
               <Button
                 type="button"
-                className="h-12 px-8 text-base font-bold rounded-full transition-all duration-300  shadow-lg"
+                variant="secondary"
+                className="h-14 px-10 text-lg font-bold rounded-full transition-all duration-300"
                 onClick={onPaste}
               >
                 Paste
@@ -56,7 +54,7 @@ export function HeroUrlInput({
             ) : (
               <Button
                 onClick={onGenerate}
-                className="h-12 px-8 text-base font-bold rounded-full transition-all duration-300 bg-gradient-to-r  shadow-lg"
+                className="h-14 px-10 text-lg font-bold rounded-full transition-all duration-300"
                 disabled={
                   isGenerating ||
                   (!youtubeIds.videoId &&

@@ -1,21 +1,19 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import { Youtube, Loader2, AlertCircle, Copy, Clock, User } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { DownloadOptions } from "@/components/transcript/DownloadOptions";
+import { SearchBar } from "@/components/transcript/SearchBar";
+import { TranscriptList } from "@/components/transcript/TranscriptList";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { useSession } from "next-auth/react";
+import { Button } from "@/components/ui/button";
+import { cn, YouTubeIdentifiers } from "@/lib/utils";
 import {
   TranscriptGeneration,
   TranscriptResponse,
   TranscriptSegment,
 } from "@/types";
-import { DownloadOptions } from "@/components/transcript/DownloadOptions";
-import { SearchBar } from "@/components/transcript/SearchBar";
-import { TranscriptList } from "@/components/transcript/TranscriptList";
-import { YouTubeIdentifiers } from "@/lib/utils";
-import { cn } from "@/lib/utils";
+import { AlertCircle, Clock, Copy, Loader2, User, Youtube } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 export function TranscriptContent() {
@@ -52,9 +50,23 @@ export function TranscriptContent() {
 
   // Load transcript data
   useEffect(() => {
-    if (!ids.videoId && !ids.playlistId && !ids.channelId) {
-      setError("Invalid YouTube URL");
-      setIsLoading(false);
+    // Don't redirect if we're still waiting for URL parameters to be processed
+    if (
+      ids.videoId === null &&
+      ids.playlistId === null &&
+      ids.channelId === null
+    ) {
+      // Check if we actually have URL parameters to process
+      const videoId = searchParams.get("v");
+      const playlistId = searchParams.get("list");
+      const channelId = searchParams.get("c");
+
+      // Only redirect if there are truly no URL parameters
+      if (!videoId && !playlistId && !channelId) {
+        router.push("/");
+        return;
+      }
+      // If we have URL parameters but ids haven't been set yet, wait
       return;
     }
 
@@ -99,7 +111,7 @@ export function TranscriptContent() {
     };
 
     fetchTranscript();
-  }, [ids]);
+  }, [ids, router, searchParams]);
 
   // Handle editing a segment
   const startEditing = (segment: TranscriptSegment) => {

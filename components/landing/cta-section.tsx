@@ -13,7 +13,7 @@ export function CtaSection() {
   return (
     <section
       ref={ref}
-      className="bg-gradient-to-br from-primary to-primary/80 text-primary-foreground py-20 md:py-32 relative overflow-hidden"
+      className="bg-gradient-to-br from-background to-background/80 text-foreground py-20 md:py-32 relative overflow-hidden"
     >
       {/* Subtle background icons */}
       <Youtube className="absolute -top-10 -right-10 w-48 h-48 text-white/10 pointer-events-none" />
@@ -38,13 +38,13 @@ export function CtaSection() {
             <Button
               asChild
             >
-              <Link href="/transcribe">Try It Now - It&apos;s Free</Link>
+              <Link href="/#hero">Try It Now - It&apos;s Free</Link>
             </Button>
             <Button
               variant="outline"
               asChild
             >
-              <Link href="/how-it-works">Learn More</Link>
+              <Link href="/#how-it-works">Learn More</Link>
             </Button>
           </div>
           <p className="mt-6 text-sm opacity-80">

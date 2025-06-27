@@ -15,11 +15,13 @@ import {
   FileText,
   BarChart,
 } from "lucide-react";
+import { useSession } from "next-auth/react";
 
 export function FeaturesTabsSection() {
   const [activeTab, setActiveTab] = useState("single");
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const { data: session } = useSession();
 
   return (
     <section
@@ -53,33 +55,22 @@ export function FeaturesTabsSection() {
             className="w-full"
             onValueChange={setActiveTab}
           >
-            <div className="flex justify-center mb-12">
-              <TabsList className="grid grid-cols-3 w-full max-w-xl bg-muted/50 p-2 rounded-2xl h-13">
-                <TabsTrigger
-                  value="single"
-                  className="data-[state=active]:bg-background data-[state=active]:shadow-lg rounded-xl px-6 py-3 text-base font-semibold"
-                >
-                  <FileText className="h-5 w-5 mr-2" />
-                  Single Video
-                </TabsTrigger>
-                <TabsTrigger
-                  value="playlist"
-                  className="data-[state=active]:bg-background data-[state=active]:shadow-lg rounded-xl px-6 py-3 text-base font-semibold"
-                >
-                  <Play className="h-5 w-5 mr-2" />
-                  Playlist
-                </TabsTrigger>
-                <TabsTrigger
-                  value="channel"
-                  className="data-[state=active]:bg-background data-[state=active]:shadow-lg rounded-xl px-6 py-3 text-base font-semibold"
-                >
-                  <BarChart className="h-5 w-5 mr-2" />
-                  Channel
-                </TabsTrigger>
-              </TabsList>
-            </div>
+            <TabsList className=" w-full max-w-xl bg-muted/50 p-2 rounded-2xl h-16 mx-auto">
+              <TabsTrigger value="single">
+                <FileText className="h-5 w-5 mr-2" />
+                Single Video
+              </TabsTrigger>
+              <TabsTrigger value="playlist">
+                <Play className="h-5 w-5 mr-2" />
+                Playlist
+              </TabsTrigger>
+              <TabsTrigger value="channel">
+                <BarChart className="h-5 w-5 mr-2" />
+                Channel
+              </TabsTrigger>
+            </TabsList>
 
-            <TabsContent value="single" className="mt-0">
+            <TabsContent value="single" className="mt-10">
               <div className="grid md:grid-cols-2 gap-12 items-center">
                 <motion.div
                   initial={{ opacity: 0, x: -20 }}
@@ -98,7 +89,7 @@ export function FeaturesTabsSection() {
                   <p className="text-muted-foreground text-lg">
                     Quickly generate accurate transcripts from any YouTube video
                     with a simple URL paste. Our AI technology ensures
-                    high-quality results with timestamps and speaker detection.
+                    high-quality results with timestamps.
                   </p>
                   <ul className="space-y-4">
                     <li className="flex items-start gap-3">
@@ -107,7 +98,7 @@ export function FeaturesTabsSection() {
                     </li>
                     <li className="flex items-start gap-3">
                       <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                      <span>Speaker detection and timestamps</span>
+                      <span>Proper timestamps</span>
                     </li>
                     <li className="flex items-start gap-3">
                       <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
@@ -119,7 +110,7 @@ export function FeaturesTabsSection() {
                     </li>
                   </ul>
                   <Button size="lg" className="mt-6" asChild>
-                    <Link href="/signup">
+                    <Link href="/#hero">
                       Try It Now <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                   </Button>
@@ -159,7 +150,7 @@ export function FeaturesTabsSection() {
               </div>
             </TabsContent>
 
-            <TabsContent value="playlist" className="mt-0">
+            <TabsContent value="playlist" className="mt-10">
               <div className="grid md:grid-cols-2 gap-12 items-center">
                 <motion.div
                   initial={{ opacity: 0, x: -20 }}
@@ -202,7 +193,7 @@ export function FeaturesTabsSection() {
                     </li>
                   </ul>
                   <Button size="lg" className="mt-6" asChild>
-                    <Link href="/signup">
+                    <Link href={session ? "/#hero" : "/signup"}>
                       Try It Now <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                   </Button>
@@ -260,7 +251,7 @@ export function FeaturesTabsSection() {
               </div>
             </TabsContent>
 
-            <TabsContent value="channel" className="mt-0">
+            <TabsContent value="channel" className="mt-10">
               <div className="grid md:grid-cols-2 gap-12 items-center">
                 <motion.div
                   initial={{ opacity: 0, x: -20 }}
@@ -303,7 +294,7 @@ export function FeaturesTabsSection() {
                     </li>
                   </ul>
                   <Button size="lg" className="mt-6" asChild>
-                    <Link href="/signup">
+                    <Link href={session ? "/#hero" : "/signup"}>
                       Try It Now <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                   </Button>
