@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Transcribeo
 
-## Getting Started
+Get clean transcripts for YouTube videos, playlists and channels, then download them as plain text, SRT, WebVTT or JSON.
 
-First, run the development server:
+This repository is the web app. The transcript API it talks to is [transcribeo-be](https://github.com/fabwaseem/transcribeo-be).
+
+## Features
+
+- Paste a YouTube video, playlist or channel and fetch transcripts through the Transcribeo API
+- Searchable transcript view next to an embedded video player
+- Download as TXT, SRT, WebVTT or JSON
+- Sign in with Google, GitHub or email and password (NextAuth v5, bcrypt)
+- Landing page with features, how-it-works, pricing and FAQ sections, plus privacy and terms pages
+- Prisma schema for users, API keys, usage tracking, videos and cached transcripts
+
+## Tech stack
+
+Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 4, NextAuth v5, Prisma, PostgreSQL.
+
+## Quick start
 
 ```bash
+git clone https://github.com/fabwaseem/transcribeo.git
+cd transcribeo
+npm install
+cp .env.example .env     # fill in the values
+npx prisma migrate deploy
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Run [transcribeo-be](https://github.com/fabwaseem/transcribeo-be) locally, create an API key row for it, and put its URL and key in `API_URL` and `API_KEY`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Name | Purpose |
+| --- | --- |
+| `DATABASE_URL` | PostgreSQL connection string used by Prisma |
+| `AUTH_SECRET` | NextAuth secret |
+| `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | Google OAuth credentials |
+| `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET` | GitHub OAuth credentials |
+| `API_URL` | Base URL of the Transcribeo API, including the `/api` prefix |
+| `API_KEY` | API key sent to the Transcribeo API in the `X-API-KEY` header |
+| `NEXT_PUBLIC_APP_URL` | Public URL of this app |
 
-## Learn More
+## Status
 
-To learn more about Next.js, take a look at the following resources:
+Saving transcript history for signed-in users is not implemented yet (it is a TODO in `app/api/transcript/route.ts`).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## License
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+[MIT](LICENSE)
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built by [Waseem Anjum](https://fabwaseem.com).
